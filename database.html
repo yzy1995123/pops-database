@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Database</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- DataTables -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-dt@2.1.8/css/dataTables.dataTables.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">Database</div>
+    <div class="topbar-meta" id="status">Loading data…</div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Groups</div>
+        <div id="navTree"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Quick Search</div>
+        <label class="field">
+          <span>Title / Author / Journal contains</span>
+          <input type="text" id="qFilter" placeholder="e.g., coastal, Smith, STOTEN" />
+        </label>
+        <button class="btn secondary" id="clearFilters">Clear</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 id="viewTitle">Select a Chemical</h2>
+            <p class="muted">Page size: 20 rows</p>
+          </div>
+          <a class="btn secondary" href="data.csv" download>Download CSV</a>
+        </div>
+
+        <div class="table-wrap">
+          <table id="dataTable" class="display" style="width:100%">
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>Chemical</th>
+                <th>Article_Type</th>
+                <th>Pathway</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>DOI</th>
+                <th>Date</th>
+                <th>Year</th>
+                <th>Journal</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <strong>Tip:</strong> Click a Group to expand/collapse Chemicals; click a Chemical to view records.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net@2.1.8/js/dataTables.min.js"></script>
+
+  <!-- App -->
+  <script src="app.js"></script>
+</body>
+</html>

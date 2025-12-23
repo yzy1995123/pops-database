@@ -1,0 +1,189 @@
+:root{
+  --bg:#0b0f14;
+  --card:#111826;
+  --panel:#0f1623;
+  --text:#e8eef7;
+  --muted:#aab7c6;
+  --border:rgba(255,255,255,.10);
+  --btn:#2d74ff;
+  --btn2:rgba(255,255,255,.10);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* Home */
+.home{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+.home-card{
+  width:min(720px, 100%);
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:40px 28px;
+  text-align:center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+.home-title{margin:0 0 8px; font-size:44px; letter-spacing:.5px}
+.home-subtitle{margin:0 0 24px; color:var(--muted)}
+.home-footnote{margin:18px 0 0; color:var(--muted); font-size:13px}
+
+/* Topbar */
+.topbar{
+  position:sticky; top:0; z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 18px;
+  background:rgba(11,15,20,.88);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-title{font-weight:700; letter-spacing:.3px}
+.topbar-meta{color:var(--muted); font-size:13px}
+
+/* Layout */
+.layout{
+  display:grid;
+  grid-template-columns: 280px 1fr;
+  min-height: calc(100vh - 56px);
+}
+
+.sidebar{
+  border-right:1px solid var(--border);
+  padding:18px 14px;
+}
+.sidebar-section{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:14px;
+}
+.sidebar-label{
+  color:var(--muted);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  margin-bottom:10px;
+}
+.nav-item{
+  width:100%;
+  text-align:left;
+  padding:10px 10px;
+  border-radius:10px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+}
+.nav-item:hover{
+  background:rgba(255,255,255,.06);
+}
+.nav-item.active{
+  background:rgba(45,116,255,.18);
+  border-color:rgba(45,116,255,.35);
+}
+.nav-sub{
+  margin-top:6px;
+  padding-left:10px;
+  border-left:1px solid var(--border);
+}
+.nav-item.sub{font-size:14px}
+
+.field{
+  display:block;
+  margin:10px 0;
+}
+.field span{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:6px;
+}
+.field input{
+  width:100%;
+  padding:10px 10px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,.25);
+  color:var(--text);
+  outline:none;
+}
+.field input:focus{border-color:rgba(45,116,255,.55)}
+
+.content{
+  padding:18px;
+}
+.panel{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+}
+.panel-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+h2{margin:0 0 4px; font-size:20px}
+.muted{margin:0; color:var(--muted); font-size:13px}
+
+.btn{
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:12px;
+  text-decoration:none;
+  color:white;
+  background:var(--btn);
+  border:1px solid rgba(255,255,255,.12);
+  font-weight:600;
+}
+.btn.secondary{
+  background:var(--btn2);
+  color:var(--text);
+}
+.btn.secondary:hover{background:rgba(255,255,255,.16)}
+
+.table-wrap{
+  margin-top:8px;
+}
+.note{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:13px;
+  border-top:1px solid var(--border);
+  padding-top:10px;
+}
+
+/* DataTables tweaks (minimal) */
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select{
+  border-radius:10px !important;
+  border:1px solid var(--border) !important;
+  background:rgba(0,0,0,.25) !important;
+  color:var(--text) !important;
+  outline:none !important;
+}
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate{
+  color:var(--muted) !important;
+}
+table.dataTable{
+  border:1px solid var(--border) !important;
+}
+table.dataTable thead th{
+  background:rgba(255,255,255,.04) !important;
+  color:var(--text) !important;
+}
